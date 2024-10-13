@@ -1,1 +1,1 @@
-Welcome to the syntax-events wiki!
+# Welcome to the syntax wiki!
