@@ -6,7 +6,7 @@ We are trying to make an Event Lottery System Application with events introducti
 
 ---
 
-## Members:
+# Members
 
 | **CCID**  | **Github Username**    |
 | --------- | ---------------------- |
@@ -19,12 +19,12 @@ We are trying to make an Event Lottery System Application with events introducti
 
 ---
 
-## Project Milestones
+# Project Milestones
 
-### Part 1:
+Part 1:
 - team.txt (in our old repository)
 
-### Part 2:
+Part 2:
 - [Product Backlog](#) - lists all user stories
 - Addressing Feedback
 - [Kanban board](#) - tracks user stories in progress
