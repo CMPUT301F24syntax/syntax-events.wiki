@@ -1,4 +1,4 @@
-# Welcome to the Syntax Wiki!
+Welcome to the Syntax Wiki!
 
 [Project Problem Description!](https://ualberta-cmput301.github.io/projects/project_problem_descr.html)
 
