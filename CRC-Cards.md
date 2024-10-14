@@ -83,7 +83,8 @@
 | Handle event creation, editing, and deletion                           | FirebaseManager, EventDB, ParticipantManager  |
 | Coordinate with EventDB for data operations                            | FirebaseManager, EventDB                      |
 
-### | **Responsibilities**                                                    | **Collaborators**                             |
+### EventDB
+| **Responsibilities**                                                    | **Collaborators**                             |
 | ----------------------------------------------------------------------- | --------------------------------------------- |
 | Store and retrieve event data                                           | FirebaseManager, EventController, QRCodeManager |
 | Store QR codes and participant information                              | FirebaseManager                               |
