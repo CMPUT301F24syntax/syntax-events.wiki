@@ -1,3 +1,7 @@
+# User
+
+---
+
 ## Entrant
 
 | **Responsibilities**                                                                 | **Collaborators**               |
@@ -39,3 +43,73 @@
 | Remove hashed QR code data                                                           | Firebase                        |
 | Browse and review all events and user profiles                                       | Firebase                        |
 | Remove facilities that violate app policy                                            | Organizer                       |
+
+---
+
+# Event
+
+---
+## Event
+| **Responsibilities**                                                                 | **Collaborators**               |
+| ------------------------------------------------------------------------------------ | ------------------------------- |
+| Manage event details (name, description, dates, capacity)                            | Firebase                        |
+| Allow entrants to join or leave the waiting list                                     | Firebase                        |
+| Notify entrants of lottery results (win/lose)                                        | NotificationManager,            |
+|                                                                                      | WaitingListController           |
+| Generate and manage QR codes for event registration                                  | QRCodeManager                   |
+| Handle event cancellations and replacements                                          | WaitingListController           |
+
+---
+
+## EventActivity
+| **Responsibilities**                                                                 | **Collaborators**               |
+| ------------------------------------------------------------------------------------ | ------------------------------- |
+| Display event details and allow registration                                         | EventController,                |
+|                                                                                      | WaitingListController           |
+| Remove user profiles and images                                                      | Firebase                        |
+| Remove hashed QR code data                                                           | Firebase                        |
+
+---
+## EventController
+| **Responsibilities**                                                                 | **Collaborators**               |
+| ------------------------------------------------------------------------------------ | ------------------------------- |
+| Handle event creation, editing, and deletion                                         | Firebase, EventDB               |
+| Manage lottery and participant notifications                                         | NotificationManager             |
+
+---
+## EventDB
+| **Responsibilities**                                                                 | **Collaborators**               |
+| ------------------------------------------------------------------------------------ | ------------------------------- |
+| Store and retrieve event data                                                        | Firebase                        |
+| Store QR codes and participant information                                           | Firebase                        |
+---
+# WaitingList
+---
+## WaitingList
+| **Responsibilities**                                                                 | **Collaborators**               |
+| ------------------------------------------------------------------------------------ | ------------------------------- |
+| Manage the list of entrants for an event                                             | Event, Firebase                 |
+| Handle entrants joining and leaving the waiting list                                 | Entrant, Event                  |
+| Randomly select participants (lottery system)                                        | EventController                 |
+| Notify entrants of their selection status (win/lose)                                 | NotificationManager             |
+| Draw replacement participants if needed                                              | EventController                 |
+
+---
+
+## WaitingListController
+| **Responsibilities**                                                                 | **Collaborators**               |
+| ------------------------------------------------------------------------------------ | ------------------------------- |
+| Handle joining and leaving the waiting list                                          | Entrant, Event                  |
+| Manage the lottery system for selecting participants                                 | EventController                 |
+| Handle participant cancellations and replacements                                    | EventController                 |
+
+---
+
+## WaitingListConnector
+| **Responsibilities**                                                                 | **Collaborators**               |
+| ------------------------------------------------------------------------------------ | ------------------------------- |
+| Interface with Firebase to store and retrieve waiting list data                      | Firebase, EventDB               |
+| Manage waiting list updates and status notifications                                 | NotificationManager             |
+
+---
+
