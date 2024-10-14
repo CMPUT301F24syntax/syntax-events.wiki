@@ -112,4 +112,24 @@
 | Manage waiting list updates and status notifications                                 | NotificationManager             |
 
 ---
+# QR Code Manager
+| **Responsibilities**                                                                 | **Collaborators**               |
+| ------------------------------------------------------------------------------------ | ------------------------------- |
+| Generate QR codes for event registration and details                                 | EventController                 |
+| Scan QR codes to retrieve event information                                          | EventController                 |
+| Store and link QR code data with event details                                       | Firebase                        |
 
+---
+# Notification Manager
+| **Responsibilities**                                                                 | **Collaborators**               |
+| ------------------------------------------------------------------------------------ | ------------------------------- |
+| Send notifications to users (lottery results, updates)                               | WaitingListController, EventController  |
+| Manage notification settings for users                                               | Firebase, Entrant               |
+
+---
+# FirebaseManager
+| **Responsibilities**                                                                 | **Collaborators**               |
+| ------------------------------------------------------------------------------------ | ------------------------------- |
+| Handle interactions with Firebase (store, retrieve data)                               | EventController, WaitingListController    |
+| Manage Firebase authentication for users                                     | UserController              |
+| Interface with Firebase for storing event and user data                                    | Firebase                        |
