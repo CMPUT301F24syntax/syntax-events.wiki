@@ -9,9 +9,9 @@
 | Join or leave waiting list for events                                                | Organizer                       |
 | Provide and update personal information (name, email, phone)                         | Firebase                        |
 | Upload or remove profile picture                                                     | Organizer, Firebase             |
-| Receive notifications for lottery results (win/lose)                                 | Organizer                       |
+| Receive notifications for lottery results (win/lose)                                 | Organizer, Notification Manager |
 | Accept or decline invitation to sign up for events                                   | Organizer                       |
-| View event details by scanning QR code                                               | Organizer                       |
+| View event details by scanning QR code                                               | Organizer, QR Code Manager      |
 | Authenticate using device (instead of username/password)                             | Firebase                        |
 | Receive geolocation warnings before joining geolocation-restricted waiting lists     | Organizer                       |
 
