@@ -2,7 +2,7 @@
 
 ---
 
-### Entrant
+### <span style="color:red">Entrant</span>
 
 | **Responsibilities**                                                    | **Collaborators**               |
 | ----------------------------------------------------------------------- | ------------------------------- |
