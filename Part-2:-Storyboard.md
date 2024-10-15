@@ -14,10 +14,11 @@
 
 
 ### StoryBoard Organizer1
-<img width="540" alt="截屏2024-10-15 上午1 58 42" src="https://github.com/user-attachments/assets/d42fcef4-92c1-45ae-87b7-40abdd339b5e">
+<img width="540" alt="Organizer_1" src="https://github.com/user-attachments/assets/04dea604-c736-4951-b50b-2493df8fc17c">
+
 
 ### StoryBoard Organizer2
-<img width="638" alt="截屏2024-10-15 上午1 59 00" src="https://github.com/user-attachments/assets/767d2ab3-f3c0-4dad-8dd9-a4e376a7256a">
+<img width="638" alt="Organizer_2" src="https://github.com/user-attachments/assets/33ae3622-ca37-4bfb-b062-1cb8451af5b8">
 
 ---
 ## StoryBoard: Admin Interface board
