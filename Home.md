@@ -29,4 +29,5 @@ Part 2:
 - [Kanban board](https://github.com/orgs/CMPUT301F24syntax/projects/4) - tracks user stories in progress
 - Storyboard - diagram app layout
 - CRC Cards - CRC cards for user stories
+- [UI Mockup](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-2:-UI-Mockup)
 
