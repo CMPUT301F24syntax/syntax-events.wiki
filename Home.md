@@ -27,7 +27,7 @@ Part 1:
 Part 2:
 - Addressing Feedback
 - [Kanban board](https://github.com/orgs/CMPUT301F24syntax/projects/4) - tracks user stories in progress
-- [Storyboard](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-2:-Storyboard)
 - [CRC Cards](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-2:-CRC-Cards)
+- [Storyboard](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-2:-Storyboard)
 - [UI Mockup](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-2:-UI-Mockup)
 
