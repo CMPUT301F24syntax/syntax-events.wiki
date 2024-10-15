@@ -1,8 +1,12 @@
 # StoryBoard
-## User
-![image](https://github.com/user-attachments/assets/a513237c-f363-47dc-b6a8-229c4f6dd8a5)
-## Orangizer
-![image](https://github.com/user-attachments/assets/a2432393-3ec8-410d-82c0-006db2159329)
-## Admin
-![image](https://github.com/user-attachments/assets/5dea29b4-c244-4e17-a4e5-26ecab1cef84)
- 
+---
+## StoryBoard: Register Entrant
+![image](https://github.com/user-attachments/assets/3d20e6dc-d40f-4112-a350-110f32819bb9)
+
+---
+## StoryBoard: Entrant Interface board
+![image](https://github.com/user-attachments/assets/9050d0ed-37a8-49b7-8325-8edd76cc7071)
+
+---
+## StoryBoard: Entrant Interface board
+
