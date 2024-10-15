@@ -25,7 +25,6 @@ Part 1:
 - team.txt (in our old repository)
 
 Part 2:
-- [Product Backlog](#) - lists all user stories
 - Addressing Feedback
 - [Kanban board](https://github.com/orgs/CMPUT301F24syntax/projects/4) - tracks user stories in progress
 - Storyboard - diagram app layout
