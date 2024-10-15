@@ -2,7 +2,7 @@ Welcome to the Syntax Wiki!
 
 [Project Problem Description!](https://ualberta-cmput301.github.io/projects/project_problem_descr.html)
 
-We are trying to make an Event Lottery System Application with events introduction, profile browsing, and lottery systems. See the [Kanban board](#) or product backlog linked below for features in progress!
+We are trying to make an Event Lottery System Application with events introduction, profile browsing, and lottery systems. See the [Kanban board](https://github.com/orgs/CMPUT301F24syntax/projects/4) or product backlog linked below for features in progress!
 
 ---
 
@@ -27,7 +27,7 @@ Part 1:
 Part 2:
 - [Product Backlog](#) - lists all user stories
 - Addressing Feedback
-- [Kanban board](#) - tracks user stories in progress
+- [Kanban board](https://github.com/orgs/CMPUT301F24syntax/projects/4) - tracks user stories in progress
 - Storyboard - diagram app layout
 - CRC Cards - CRC cards for user stories
 
