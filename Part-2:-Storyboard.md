@@ -9,4 +9,8 @@
 
 ---
 ## StoryBoard: Entrant Interface board
+## StoryBoard：Admin1
+![image](https://github.com/user-attachments/assets/43868b1a-faa6-4c3b-9153-6c908258d9a9)
 
+## StoryBoard：Admin2
+![image](https://github.com/user-attachments/assets/9a96839a-0974-403a-afee-f2441a038494)
