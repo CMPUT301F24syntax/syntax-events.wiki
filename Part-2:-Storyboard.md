@@ -19,6 +19,7 @@
 
 ### StoryBoard Organizer2
 <img width="638" alt="截屏2024-10-15 上午1 59 00" src="https://github.com/user-attachments/assets/767d2ab3-f3c0-4dad-8dd9-a4e376a7256a">
+
 ---
 ## StoryBoard: Admin Interface board
 ---
