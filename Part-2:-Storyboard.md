@@ -27,4 +27,5 @@
 ![image](https://github.com/user-attachments/assets/43868b1a-faa6-4c3b-9153-6c908258d9a9)
 
 ### StoryBoard：Admin2
-![image](https://github.com/user-attachments/assets/9a96839a-0974-403a-afee-f2441a038494)
+![Admin_2](https://github.com/user-attachments/assets/f22862bd-b191-4c59-8167-4ca07bcab817)
+
