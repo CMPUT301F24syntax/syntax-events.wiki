@@ -1,7 +1,7 @@
 # Attendance:
 - [X] Ethan
 - [X] Jaden
-- [ ] Luisa
+- [X] Luisa
 - [X] Adam
 - [ ] Letian
 - [X] Chanmin
