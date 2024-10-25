@@ -1,10 +1,10 @@
 # Attendance:
 - [X] Ethan
-- [] Jaden
+- [ ] Jaden
 - [X] Luisa
 - [X] Adam
 - [X] Letian
-- [] Chanmin
+- [ ] Chanmin
 
 ## Takeaways:
 - Decide the way to connect activities and base class
