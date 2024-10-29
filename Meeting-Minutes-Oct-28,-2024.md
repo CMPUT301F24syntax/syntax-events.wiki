@@ -3,7 +3,7 @@
 - [ ] Jaden
 - [X] Luisa
 - [X] Adam
-- [ ] Letian
+- [X] Letian
 - [X] Chanmin
 
 ## Takeaways:
