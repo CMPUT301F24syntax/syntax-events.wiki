@@ -8,3 +8,4 @@
 
 ## Takeaways:
 - Worked on UML diagram
+- Created an app walkthrough
