@@ -1,250 +1,216 @@
-# CRC (Class-Responsibility-Collaborator) Diagram
+# CRC Cards
 
 ---
 
-## User
+## Class: `UserProfileActivity`
 
-### <span style="color:red">Entrant</span>
-
-| **Responsibilities**                                                    | **Collaborators**                      |
-| ----------------------------------------------------------------------- | -------------------------------------- |
-| Participate in events (accept/decline invitations)                      | Organizer, ParticipantManager          |
-| Join or leave waiting lists                                             | Organizer, EventParticipationManager    |
-| Receive geolocation warnings before joining restricted waiting lists    | Organizer, NotificationManager         |
-| Join the waiting list for a specific event                              | WaitingListManager, EventController    |
-| Leave the waiting list for a specific event                             | WaitingListManager, EventController    |
-| Provide personal information (name, email, phone)                       | ProfileManager, FirebaseManager        |
-| Update personal information on profile                                  | ProfileManager, FirebaseManager        |
-| Upload a profile picture                                                | ProfileManager, FirebaseManager        |
-| Remove profile picture                                                  | ProfileManager, FirebaseManager        |
-| Generate profile picture deterministically if not uploaded             | ProfileManager                          |
-| Receive notifications when chosen or not chosen from the waiting list  | NotificationSender, Entrant            |
-| Opt out of receiving notifications from organizers and admin           | NotificationSettingsManager, Entrant    |
-| Accept invitation to register/sign up for an event                      | ParticipantManager, EventController    |
-| Decline invitation to register/sign up for an event                     | ParticipantManager, EventController    |
-| View event details by scanning QR code                                  | QRCodeManager, EventController         |
-| Sign up for an event by scanning QR code                                | QRCodeManager, EventController         |
-| Be identified by device without using username and password             | AuthenticationManager, FirebaseManager |
-| Receive geolocation warnings before joining restricted waiting lists    | NotificationManager, Entrant           |
-
+| Responsibilities                                                                                 | Collaborators      |                                                                                                
+|--------------------------------------------------------------------------------------------------|--------------------|
+| - Display and manage user profile details.                                                       | - User             |
+|                                                                                                  | - UserRepository   |
 ---
 
-## Entrant
+## Class: `AdminEventAdapter`
 
-| **Responsibilities**                                                    | **Collaborators**         |
-| ----------------------------------------------------------------------- | ------------------------- |
-| Join or Leave Event Waitlist                                            | User                      |
-| Opt out of receiving notifications from organizers and admin            | UserHomeActivity          |
-| Accept invitation to register/sign up for an event                      | UserProfileActivity       |
-| Decline invitation to register/sign up for an event                     | UserRepository            |
-| View event details by scanning QR code                                  | Event                     |
-| Sign up for an event by scanning QR code                                | NotificationCenterActivity|
-| Receive geolocation warnings before joining restricted waiting lists    |                           |
-| Generate profile picture deterministically if not uploaded              |                           |
+| Responsibilities                                                                                 | Collaborators         |                                                                             
+|--------------------------------------------------------------------------------------------------|-----------------------|
+| - Display list of events for admin view.                                                         | - AdminEventsActivity |                        | - Provide controls for admin event actions.                                                      | - Event               |
+---                                          
+
+
+
+## Class: `OrganizerCreateEvent`
+
+| Responsibilities                                                                                 | Collaborators     |                                                                          
+|--------------------------------------------------------------------------------------------------|-------------------|
+| - Facilitate creation of new events by organizers                                                | - EventRepository |
+| - Facilitate creation of new events by organizers                                                | - Event           |                                
 ---
 
-### Organizer
+## Class: `WaitingListAdapter`
 
-| **Responsibilities**                                                    | **Collaborators**                                              |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Manage event lifecycle (create, publish, update, delete)                | User
-
+| Responsibilities                                                                                 | Collaborators     |                                                                           
+|--------------------------------------------------------------------------------------------------|-------------------|
+| - Display participants on an event’s waiting list.                                               | - Event           |                                              
+|                                                                                                  | - Entrant         |                                          
 ---
 
-## Event Management
+## Class: `Entrant`
 
-### Organizer
-
-| **Responsibilities**                                                    | **Collaborators**                                              |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Manage event lifecycle (create, publish, update, delete)                | EventManagementController, ParticipantManager, NotificationManager |
-
-### EventManagementController
-
-| **Responsibilities**                                                    | **Collaborators**         |
-| ----------------------------------------------------------------------- | ------------------------- |
-| Create, manage, and publish events                                      | EventDB, FirebaseManager  |
-| Enable/disable geolocation restrictions for event registration          | EventDB, FirebaseManager  |
-| Set participant limits for waiting lists                                | EventDB, FirebaseManager  |
-
-### ParticipantManager
-
-| **Responsibilities**                                                    | **Collaborators**                      |
-| ----------------------------------------------------------------------- | -------------------------------------- |
-| Notify selected participants for event sign-up                          | Entrant, NotificationSender            |
-| Cancel participants who did not sign up or rejected the invitation      | Entrant                                |
-| Draw replacement participants if needed                                 | Entrant, EventController               |
-| View final list of all registered participants                         | Entrant, FirebaseManager               |
-| Provide another chance to be chosen if a selected user declines        | WaitingListManager, LotteryManager     |
-| Handle participant acceptances and declines                            | Entrant, EventController               |
-
+| Responsibilities                                                                                 | Collaborators     |                                                                               
+|--------------------------------------------------------------------------------------------------|-------------------|                    
+| - Represent a user who joins events as a participant.                                            | - User            |                             |                                                                                                  | - Event           |
 ---
 
-## Event Operations
+## Class: `Notification`
 
-### Event
-
-| **Responsibilities**                                                    | **Collaborators**                            |
-| ----------------------------------------------------------------------- | -------------------------------------------- |
-| Manage core event details (name, description, dates, capacity)          | FirebaseManager, EventDetailsManager         |
-
-### EventRegistrationManager
-
-| **Responsibilities**                                                    | **Collaborators**                       |
-| ----------------------------------------------------------------------- | --------------------------------------- |
-| Allow entrants to join or leave the waiting list                        | WaitingListController, EventController  |
-| Handle event cancellations and replacements                             | WaitingListController, EventController  |
-
-### EventNotificationManager
-
-| **Responsibilities**                                                    | **Collaborators**             |
-| ----------------------------------------------------------------------- | ----------------------------- |
-| Notify entrants of lottery results (win/lose)                          | NotificationSender, Entrant   |
-| Send event-related notifications                                        | NotificationSender, Entrant   |
-
-### EventActivity
-
-| **Responsibilities**                                                    | **Collaborators**                               |
-| ----------------------------------------------------------------------- | ----------------------------------------------- |
-| Display event details                                                   | EventController, WaitingListController          |
-| Manage event registrations                                              | EventController, WaitingListController          |
-| Remove user profiles and images                                         | FirebaseManager                                 |
-| Remove hashed QR code data                                              | FirebaseManager                                 |
-| Handle event creation, editing, and deletion                           | FirebaseManager, EventDB, ParticipantManager    |
-| Coordinate with EventDB for data operations                            | FirebaseManager, EventDB                        |
-
-### EventDB
-
-| **Responsibilities**                                                    | **Collaborators**                            |
-| ----------------------------------------------------------------------- | -------------------------------------------- |
-| Store and retrieve event data                                           | FirebaseManager, EventController, QRCodeManager |
-| Store QR codes and participant information                              | FirebaseManager                               |
-
+| Responsibilities                                                                                 | Collaborators                |                                                                                
+|--------------------------------------------------------------------------------------------------|------------------------------|
+| - Store and manage notification messages.                                                        | - User                       |                                   
+| - Track notification read/unread status                                                          | - NotificationCenterActivity |                                  |
 ---
 
-## Waiting List Management
+## Class: `EventRepository`
 
-### WaitingList
-
-| **Responsibilities**                                                    | **Collaborators**               |
-| ----------------------------------------------------------------------- | ------------------------------- |
-| Manage the list of entrants for an event                                | Event, WaitingListController    |
-| Handle entrants joining and leaving the waiting list                    | Entrant, Event                  |
-
-### LotteryManager
-
-| **Responsibilities**                                                    | **Collaborators**                        |
-| ----------------------------------------------------------------------- | ---------------------------------------- |
-| Manage the lottery system for selecting participants                    | EventController, WaitingListConnector    |
-| Sample a specified number of attendees to register for the event        | EventController, WaitingListConnector    |
-| Handle participant cancellations and replacements                      | EventController, WaitingListConnector    |
-
-### WaitingListNotificationManager
-
-| **Responsibilities**                                                    | **Collaborators**           |
-| ----------------------------------------------------------------------- | --------------------------- |
-| Notify entrants of their selection status (win/lose)                    | NotificationSender, Entrant |
-
-### WaitingListController
-
-| **Responsibilities**                                                    | **Collaborators**   |
-| ----------------------------------------------------------------------- | ------------------- |
-| Handle entrants joining and leaving the waiting list                    | Entrant, WaitingList |
-
-### WaitingListConnector
-
-| **Responsibilities**                                                    | **Collaborators**           |
-| ----------------------------------------------------------------------- | --------------------------- |
-| Interface with Firebase to store and retrieve waiting list data         | FirebaseManager, EventDB     |
-| Manage waiting list updates and status notifications                    | NotificationSender           |
-
+| Responsibilities                                                                                 | Collaborators         |                                                                        
+|--------------------------------------------------------------------------------------------------|-----------------------|
+| - Retrieve, add, update, and delete events in the database.                                      | - Event               |                    
+| - Filter events based on user roles                                                              | - UserRepository      |
 ---
 
-## System Management
+## Class: `EventWaitingListActivity`
 
-### QRCodeManager
-
-| **Responsibilities**                                                    | **Collaborators**               |
-| ----------------------------------------------------------------------- | ------------------------------- |
-| Generate QR codes for event registration and details                    | EventController                 |
-| Scan QR codes to retrieve event information                             | EventController                 |
-| Store and link QR code data with event details                          | FirebaseManager                 |
-
-### NotificationManager
-
-| **Responsibilities**                                                    | **Collaborators**                           |
-| ----------------------------------------------------------------------- | ------------------------------------------- |
-| Send notifications to users (lottery results, updates)                  | WaitingListController, EventController      |
-| Manage notification settings for users                                 | FirebaseManager, Entrant                    |
-
-### NotificationSender
-
-| **Responsibilities**                                                    | **Collaborators**               |
-| ----------------------------------------------------------------------- | ------------------------------- |
-| Send notifications to users (lottery results, updates)                  | NotificationManager             |
-
-### NotificationSettingsManager
-
-| **Responsibilities**                                                    | **Collaborators**               |
-| ----------------------------------------------------------------------- | ------------------------------- |
-| Manage user notification preferences                                   | NotificationManager             |
-
-### FirebaseManager
-
-| **Responsibilities**                                                    | **Collaborators**                             |
-| ----------------------------------------------------------------------- | --------------------------------------------- |
-| Handle interactions with Firebase (store, retrieve data)                | EventController, WaitingListController, UserController |
-| Manage Firebase authentication for users                                | UserController                                |
-| Interface with Firebase for storing event and user data                 | EventController, WaitingListController, UserController |
-
+| Responsibilities                                                                                 | Collaborators         |                                                                            
+|--------------------------------------------------------------------------------------------------|-----------------------|
+| - Manage and display the event waiting list view                                                 | - WaitingListAdapter  |
+|                                                                                                  | - Event               |
 ---
 
-## Administrator
+## Class: `MainActivity`
 
-| **Responsibilities**                                                    | **Collaborators**                             |
-| ----------------------------------------------------------------------- | --------------------------------------------- |
-| Remove events                                                           | EventDB, FirebaseManager                      |
-| Remove profiles                                                         | UserController, FirebaseManager               |
-| Remove images                                                           | ImageManager, FirebaseManager                 |
-| Remove hashed QR code data                                              | FirebaseManager                               |
-| Browse events                                                           | EventDB, FirebaseManager                      |
-| Browse profiles                                                         | UserController, FirebaseManager               |
-| Browse images                                                           | ImageManager, FirebaseManager                 |
-| Remove facilities that violate app policy                              | FirebaseManager, ImageManager                 |
-
+| Responsibilities                                                                                 | Collaborators    |                                                                               
+|--------------------------------------------------------------------------------------------------|------------------|
+| - Main entry point for the app, handling navigation and UI.                                      | - All Activities |                                                                                            
 ---
 
-## ImageManager
+## Class: `User`
 
-| **Responsibilities**                                                    | **Collaborators**               |
-| ----------------------------------------------------------------------- | ------------------------------- |
-| Handle uploading, storing, and deleting images (event posters, profile pictures) | FirebaseManager, Organizer, Administrator |
-
+| Responsibilities                                                                                 | Collaborators    |                                                                                
+|--------------------------------------------------------------------------------------------------|------------------|
+| - Store and manage user details, including roles                                                 | - UserRepository |                     
+|                                                                                                  | - Notification   |
 ---
 
-## UserController
+## Class: `EventDetailActivity`
 
-| **Responsibilities**                                                    | **Collaborators**               |
-| ----------------------------------------------------------------------- | ------------------------------- |
-| Manage user profiles                                                    | FirebaseManager                 |
-| Remove user profiles as needed                                          | FirebaseManager, Administrator  |
-
+| Responsibilities                                                                                 | Collaborators  |                                                                               
+|--------------------------------------------------------------------------------------------------|----------------|
+| - Display detailed information for a specific event.                                             | - Event        |                                                           
 ---
 
-## SecurityManager
+## Class: `AdminUserDetailActivity`
 
-| **Responsibilities**                                                    | **Collaborators**               |
-| ----------------------------------------------------------------------- | ------------------------------- |
-| Handle data encryption and security protocols                          | AuthenticationManager, FirebaseManager |
-| Manage permissions and access control                                  | AuthenticationManager, FirebaseManager |
-
+| Responsibilities                                                                                 | Collaborators  |                                                                        
+|--------------------------------------------------------------------------------------------------|----------------|
+| - Display and manage details of a specific user for admin                                        | - User         |                                  
 ---
 
-## ErrorManager
+## Class: `OrganizerActivity`
 
-| **Responsibilities**                                                    | **Collaborators**               |
-| ----------------------------------------------------------------------- | ------------------------------- |
-| Capture and handle application errors                                  | All classes                     |
-| Log errors for debugging and monitoring                                | All classes                     |
-
+| Responsibilities                                                                                 | Collaborators  |                                                                               
+|--------------------------------------------------------------------------------------------------|----------------|
+| - Main screen for organizers, providing event management tools                                   | - Event        |
 ---
+
+## Class: `UserHomeActivity`
+
+| Responsibilities                                                                                 | Collaborators         |                                                                          
+|--------------------------------------------------------------------------------------------------|-----------------------|
+| - Main screen for users, displaying user-related events and notifications                        | - NotificationAdapter |                            
+|                                                                                                  | - EventAdapter        |                                              
+---
+
+## Class: `Event`
+
+| Responsibilities                                                                                 | Collaborators         |                                                                         
+|--------------------------------------------------------------------------------------------------|-----------------------|
+| - Store event details like title, date, location.                                                | - EventRepository     |                                                 
+| - Track participants and waiting list.                                                           | - User                |
+---
+
+## Class: `AdminUserAdapter`
+
+| Responsibilities                                                                                 | Collaborators         |                                                                         
+|--------------------------------------------------------------------------------------------------|-----------------------|
+| - Adapter for displaying user details in admin view.                                             | - AdminUsersActivity   |
+---
+
+## Class: `FacilityProfileActivity`
+
+| Responsibilities                                                                                 | Collaborators         |                                                                        
+|--------------------------------------------------------------------------------------------------|-----------------------|
+| - Display and edit facility details                                                              | - Facility            |                           
+---
+
+## Class: `Facility`
+
+| Responsibilities                                                                                 | Collaborators             |                                                                      
+|--------------------------------------------------------------------------------------------------|---------------------------|
+| - Represent facility details.                                                                    | - FacilityProfileActivity |                        
+---
+
+## Class: `NotificationAdapter`
+
+| Responsibilities                                                                                 | Collaborators                |                                                                               
+|--------------------------------------------------------------------------------------------------|------------------------------|
+| - Adapter to display notifications in list format.                                               | - NotificationCenterActivity |
+---
+
+## Class: `AdminEventsActivity`
+
+| Responsibilities                                                                                 | Collaborators             |                                                                    
+|--------------------------------------------------------------------------------------------------|---------------------------|
+| - Display and manage events from an admin perspective                                            | - AdminEventAdapterevents |                                    
+---
+
+## Class: `EditUserProfileActivity`
+
+| Responsibilities                                                                                 | Collaborators |                                                                                
+|--------------------------------------------------------------------------------------------------|---------------|
+| - Facilitate editing of user profile details                                                     | - User        |
+---
+
+## Class: `AdminEventDetailActivity`
+
+| Responsibilities                                                                                 | Collaborators |                                                                                                                                                                         
+|--------------------------------------------------------------------------------------------------|---------------|
+| - Display detailed information for events to admins                                              | - Event       |
+---
+
+## Class: `AdminUsersActivity`
+
+| Responsibilities                                                                                 | Collaborators      |                                                                           
+|--------------------------------------------------------------------------------------------------|--------------------|
+| - Display list of users for admins to manage                                                     | - AdminUserAdapter |
+---
+
+## Class: `EventAdapter`
+
+| Responsibilities                                                                                 | Collaborators      |                                                                            
+|--------------------------------------------------------------------------------------------------|--------------------|
+| - Adapter to display events in list format for users                                             | - UserHomeActivity |                             
+---
+
+## Class: `NotificationCenterActivity`
+
+| Responsibilities                                                                                 | Collaborators         |                                                                        
+|--------------------------------------------------------------------------------------------------|-----------------------|
+| - Main notification center, displaying all notifications for users.                              | - NotificationAdapter |                          
+---
+
+## Class: `UserRepository`
+
+| Responsibilities                                                                                 | Collaborators |                                                                                
+|--------------------------------------------------------------------------------------------------|---------------|
+| - Retrieve, add, and update user data in the database                                            | - User        |                                 
+---
+
+## Class: `AdminActivity`
+
+| Responsibilities                                                                                 | Collaborators         |                                                                        
+|--------------------------------------------------------------------------------------------------|-----------------------|
+| - Main screen for admin, displaying admin options and data                                       | - AdminEventsActivity |                                      
+---
+
+## Class: `EditEventActivity`
+
+| Responsibilities                                                                                 | Collaborators |                                                                                
+|--------------------------------------------------------------------------------------------------|---------------|
+| - Allow users to edit event details                                                              | - Event.      |                                       
+---
+
+## Class: `CreateUserProfileActivity`
+
+| Responsibilities                                                                                 | Collaborators    |                                                                            
+|--------------------------------------------------------------------------------------------------|------------------|
+| - Facilitates the creation of a new user profile.                                                | - UserRepository |                                                    
