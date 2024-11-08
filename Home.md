@@ -31,3 +31,10 @@ Part 2:
 - [Storyboard](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-2:-Storyboard)
 - [UI Mockup](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-2:-UI-Mockup)
 
+Part 3:
+
+- Storyboard
+- UI Mockup
+- CRC Cards
+- UML
+
