@@ -22,10 +22,5 @@
 
 ---
 ## StoryBoard: Admin Interface board
-
-### StoryBoard：Admin1
-![image](https://github.com/user-attachments/assets/43868b1a-faa6-4c3b-9153-6c908258d9a9)
-
-### StoryBoard：Admin2
-![Admin_2](https://github.com/user-attachments/assets/f22862bd-b191-4c59-8167-4ca07bcab817)
+![AdminStory](https://github.com/user-attachments/assets/fc519d0b-1493-46f2-b6cc-5b402c970f1a)
 
