@@ -35,6 +35,6 @@ Part 3:
 
 - [Storyboard](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-3:-Storyboard)
 - UI Mockup
-- CRC Cards
+- [CRC Cards](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Addressing-Feedback:-CRC-Cards)
 - UML
 
