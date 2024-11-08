@@ -1,4 +1,4 @@
-# CRC Cards
+# CRC (Class-Responsibility-Collaborator) Diagram
 
 ---
 
