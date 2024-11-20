@@ -7,6 +7,6 @@
 - [X] Chanmin
 
 ## Takeaways:
--Discussed Progress of refactoring
--Everything is refactored minus the notification functionality
--QR code and Geolocation is implemented 
+- Discussed Progress of refactoring
+- Everything is refactored minus the notification functionality
+- QR code and Geolocation is implemented 
