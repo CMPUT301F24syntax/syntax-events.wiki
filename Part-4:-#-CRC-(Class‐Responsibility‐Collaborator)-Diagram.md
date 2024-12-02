@@ -6,8 +6,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Provide admin interface to manage events and users                      | AdminEventsActivity, AdminUsersActivity |
-| Navigate between event and user management                              | -                                       |
+| Provide an interface for administrators to manage events and users      | AdminEventsActivity, AdminUsersActivity |
+| Navigate between event management and user management                   | -                                       |
+| Initialize admin-specific features                                      | -                                       |
 
 ---
 
@@ -15,7 +16,8 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Provide a RecyclerView adapter for displaying events to admin           | Event, AdminEventDetailActivity         |
+| Bind event data to RecyclerView items for admin view                    | Event                                   |
+| Handle item click events to view event details                          | AdminEventDetailActivity                |
 
 ---
 
@@ -23,8 +25,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Display detailed information of an event for admin                      | Event, EventController                  |
-| Allow admin to modify or delete events                                  | EventController                         |
+| Display detailed information about a specific event to admin            | Event, EventController                  |
+| Allow admin to edit or delete the event                                 | EventController                         |
+| Handle UI interactions for event management                             | -                                       |
 
 ---
 
@@ -32,8 +35,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Display list of all events to admin                                     | EventController, AdminEventAdapter      |
-| Allow admin to select events to view details                            | AdminEventDetailActivity                |
+| Display a list of all events to the admin                               | AdminEventAdapter, EventController      |
+| Allow admin to select an event to view details                          | AdminEventDetailActivity                |
+| Refresh and synchronize event data                                      | EventRepository                         |
 
 ---
 
@@ -41,7 +45,8 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Provide a RecyclerView adapter for displaying users to admin            | User, AdminUserDetailActivity           |
+| Bind user data to RecyclerView items for admin view                     | User                                    |
+| Handle item click events to view user details                           | AdminUserDetailActivity                 |
 
 ---
 
@@ -49,8 +54,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Display detailed information of a user for admin                        | User, UserController                    |
-| Allow admin to modify or delete users                                   | UserController                          |
+| Display detailed information about a specific user to admin             | User, UserController                    |
+| Allow admin to edit or delete the user                                  | UserController                          |
+| Handle UI interactions for user management                              | -                                       |
 
 ---
 
@@ -58,8 +64,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Display list of all users to admin                                      | UserController, AdminUserAdapter        |
-| Allow admin to select users to view details                             | AdminUserDetailActivity                 |
+| Display a list of all users to the admin                                | AdminUserAdapter, UserController        |
+| Allow admin to select a user to view details                            | AdminUserDetailActivity                 |
+| Refresh and synchronize user data                                       | UserRepository                          |
 
 ---
 
@@ -68,6 +75,7 @@
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
 | Entry point of the application                                          | -                                       |
+| Initialize global application state                                     | -                                       |
 
 ---
 
@@ -75,9 +83,11 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Allow users to create their profile                                     | UserController, UserRepository          |
-| Collect and validate user input                                         | -                                       |
-| Upload profile picture                                                  | UserController                          |
+| Allow new users to create their profiles                                | UserController, UserRepository          |
+| Collect user information (name, email, phone, profile picture)          | -                                       |
+| Validate user input                                                     | -                                       |
+| Upload profile picture to storage                                       | UserController                          |
+| Save user data to database                                              | UserController                          |
 
 ---
 
@@ -85,7 +95,8 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Define a callback interface for data operations                         | -                                       |
+| Define a generic callback interface for asynchronous data operations    | -                                       |
+| Handle success and error scenarios                                      | -                                       |
 
 ---
 
@@ -93,8 +104,11 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Allow organizers to edit event details                                  | EventController, EventRepository        |
-| Update event data in the database                                       | EventController                         |
+| Allow organizers to edit existing event details                         | EventController, EventRepository        |
+| Collect updated event information from organizer                        | -                                       |
+| Validate updated event data                                             | -                                       |
+| Upload new event poster image if changed                                | EventController                         |
+| Save updated event data to database                                     | EventController                         |
 
 ---
 
@@ -102,8 +116,11 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Allow users to edit their profile                                       | UserController, UserRepository          |
-| Update user data in the database                                        | UserController                          |
+| Allow users to edit their profile information                           | UserController, UserRepository          |
+| Collect updated user information (name, email, phone, profile picture)  | -                                       |
+| Validate updated user input                                             | -                                       |
+| Upload new profile picture if changed                                   | UserController                          |
+| Save updated user data to database                                      | UserController                          |
 
 ---
 
@@ -111,8 +128,10 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Represents a user participating in events                               | Event, User                             |
-| Join or leave events' waiting lists                                     | EventController, WaitingListAdapter     |
+| Represent a user who participates in events                             | User, Event                             |
+| Join or leave event waiting lists                                       | EventController, WaitingListAdapter     |
+| Accept or decline event invitations                                     | EventController                         |
+| Receive notifications about event status                                | NotificationController                  |
 
 ---
 
@@ -120,8 +139,11 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Represents an event in the system                                       | Facility, User                          |
-| Manage event data and participant lists                                 | EventController, EventRepository        |
+| Represent an event within the system                                    | Facility, User                          |
+| Store event details (name, description, dates, capacity, etc.)          | -                                       |
+| Manage participant lists (waiting, selected, confirmed, cancelled)      | EventController                         |
+| Handle event draw and participant selection                             | EventController                         |
+| Maintain event status (e.g., whether draw has occurred)                 | -                                       |
 
 ---
 
@@ -129,7 +151,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Provide a RecyclerView adapter for displaying events                    | Event, EventDetailActivity              |
+| Bind event data to RecyclerView items                                   | Event                                   |
+| Handle item click events to view event details                          | EventDetailActivity                     |
+| Display event images and basic information                              | -                                       |
 
 ---
 
@@ -137,8 +161,12 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Manage event operations such as create, update, delete                  | EventRepository, UserController         |
-| Handle event participant lists and lottery draw                         | EventRepository, NotificationController |
+| Manage CRUD operations for events                                       | EventRepository                         |
+| Handle participant management (add/remove participants)                 | UserController                          |
+| Perform event draw and redraw for participant selection                 | NotificationController                  |
+| Validate event data                                                     | -                                       |
+| Refresh and synchronize event data                                      | EventRepository                         |
+| Get events based on user participation status                           | -                                       |
 
 ---
 
@@ -146,8 +174,11 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Display event details to users                                          | Event, EventController                  |
-| Allow users to join or leave events                                     | EventController, UserController         |
+| Display detailed event information to users                             | Event, EventController                  |
+| Allow users to join or leave the event waiting list                     | EventController                         |
+| Show user's participation status in the event                           | -                                       |
+| Allow organizers to manage the event if they are the organizer          | -                                       |
+| Handle UI interactions for event actions                                | -                                       |
 
 ---
 
@@ -155,8 +186,10 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Display lists of participants in an event                               | Event, UserController, WaitingListAdapter |
-| Allow organizers to manage participants                                 | EventController                         |
+| Display different participant lists (waiting, selected, confirmed)      | Event, UserController, WaitingListAdapter |
+| Allow organizers to manage participants (cancel entrants)               | EventController                         |
+| Refresh participant data                                                | -                                       |
+| Handle UI interactions for participant management                       | -                                       |
 
 ---
 
@@ -165,7 +198,10 @@
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
 | Handle data storage and retrieval for events                            | FirebaseFirestore, FirebaseStorage      |
-| Synchronize local event data with database                              | -                                       |
+| Upload event images and QR codes                                        | FirebaseStorage                         |
+| Convert event objects to hash maps for database storage                 | -                                       |
+| Synchronize local events list with database                             | -                                       |
+| Delete events from the repository                                       | -                                       |
 
 ---
 
@@ -174,7 +210,7 @@
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
 | Represent a facility associated with an organizer                       | User                                    |
-| Store facility name and location                                        | -                                       |
+| Store facility details (name, location, organizer ID)                   | -                                       |
 
 ---
 
@@ -182,8 +218,10 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Allow organizers to create or update their facility profile             | UserController, Facility                |
-| Collect and validate facility information                               | -                                       |
+| Allow organizers to create their facility profile                       | UserController                          |
+| Collect facility information (name, location)                           | -                                       |
+| Validate facility input                                                 | -                                       |
+| Save facility data to user's profile                                    | UserController                          |
 
 ---
 
@@ -191,8 +229,10 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Entry point activity; allows selection of user or admin mode            | UserController, AdminActivity, UserHomeActivity |
-| Check and request permissions                                           | -                                       |
+| Entry point activity for the application                                | UserController, AdminActivity, UserHomeActivity |
+| Determine user role and navigate accordingly                            | -                                       |
+| Check and request necessary permissions (location, notifications)       | -                                       |
+| Start notification listener service                                     | NotificationListenerService             |
 
 ---
 
@@ -200,8 +240,10 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Allow organizers to manage their facility profile                       | UserController, EventController         |
-| Update facility information in user and events                          | EventController, UserController         |
+| Allow organizers to update their facility profile                       | UserController, EventController         |
+| Collect updated facility information                                    | -                                       |
+| Validate facility input                                                 | -                                       |
+| Update facility data in user's profile and associated events            | UserController, EventController         |
 
 ---
 
@@ -209,8 +251,10 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Display participant locations on a map                                  | EventController, GoogleMap API          |
-| Fetch participant locations from events                                 | EventController                         |
+| Display participant locations on a map                                  | EventController, Google Maps API        |
+| Fetch participant location data from events                             | EventController                         |
+| Handle map interactions and markers                                     | -                                       |
+| Provide navigation back to event details                                | -                                       |
 
 ---
 
@@ -218,8 +262,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Represent a notification in the system                                  | -                                       |
-| Store notification data (message, timestamp, read status)               | NotificationController                  |
+| Represent a notification object within the system                       | -                                       |
+| Store notification details (message, timestamp, read status, event ID)  | -                                       |
+| Generate unique notification IDs                                        | -                                       |
 
 ---
 
@@ -227,7 +272,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Provide adapter to display notifications in a list                      | Notification                            |
+| Bind notification data to RecyclerView items                            | Notification                            |
+| Handle item click events to mark notifications as read                  | NotificationController                  |
+| Display notification messages and timestamps                            | -                                       |
 
 ---
 
@@ -235,8 +282,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Display list of notifications to the user                               | NotificationController, NotificationAdapter |
+| Display a list of notifications to the user                             | NotificationController, NotificationAdapter |
 | Allow users to mark notifications as read                               | NotificationController                  |
+| Provide navigation back to previous screens                             | -                                       |
 
 ---
 
@@ -244,8 +292,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Manage sending and receiving notifications                              | NotificationRepository, UserController  |
-| Fetch unread notifications for a user                                   | NotificationRepository                  |
+| Manage fetching and updating notifications from the database            | NotificationRepository                  |
+| Mark notifications as read                                              | NotificationRepository                  |
+| Send notifications to users                                             | NotificationRepository                  |
 
 ---
 
@@ -254,7 +303,9 @@
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
 | Background service to listen for new notifications                      | FirebaseFirestore                       |
-| Display system notifications when new notifications are received        | NotificationUtils                       |
+| Display system notifications when new notifications arrive              | NotificationUtils                       |
+| Mark notifications as read after displaying                             | NotificationController                  |
+| Run as a foreground service to ensure persistence                       | -                                       |
 
 ---
 
@@ -264,6 +315,8 @@
 | ----------------------------------------------------------------------- | -------------------------------------- |
 | Handle data storage and retrieval for notifications                     | FirebaseFirestore                       |
 | Add notifications to the database                                       | -                                       |
+| Fetch unread notifications for a user                                   | -                                       |
+| Update notification read status in the database                         | -                                       |
 
 ---
 
@@ -272,6 +325,9 @@
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
 | Utility class to create and display system notifications                | NotificationManager, PendingIntent      |
+| Create notification channels                                            | -                                       |
+| Build and send notification objects                                     | -                                       |
+| Check and request notification permissions                              | -                                       |
 
 ---
 
@@ -279,8 +335,10 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Main activity for event organizers                                      | EventController, EventAdapter           |
-| Display organizer's events and provide options to manage them           | -                                       |
+| Main activity for organizers to manage their events                     | EventController, EventAdapter           |
+| Display a list of organizer's events                                    | EventAdapter                            |
+| Provide options to create new events or manage facility profile         | OrganizerCreateEvent, ManageFacilityProfileActivity |
+| Handle navigation and UI interactions                                   | -                                       |
 
 ---
 
@@ -289,7 +347,10 @@
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
 | Allow organizers to create new events                                   | EventController, UserController         |
-| Collect and validate event information                                  | -                                       |
+| Collect event details (name, dates, capacity, description, image)       | -                                       |
+| Validate event input                                                    | -                                       |
+| Upload event poster image if provided                                   | EventController                         |
+| Save new event to the database                                          | EventController                         |
 
 ---
 
@@ -297,7 +358,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Handle QR code scanning and processing                                  | QRScanActivity, EventController         |
+| Process scanned QR codes                                                | QRScanActivity                          |
+| Extract event ID from QR code content                                   | -                                       |
+| Handle QR code scanning results                                         | QRScanActivity, EventController         |
 
 ---
 
@@ -305,8 +368,10 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Activity to scan QR codes                                               | QRCodeController, ZXing library         |
-| Start camera and handle scan results                                    | QRCodeController                        |
+| Activity to scan QR codes using device camera                           | ZXing library, QRCodeController         |
+| Initiate QR code scanning process                                       | -                                       |
+| Handle scan results and errors                                          | QRCodeController                        |
+| Navigate to event details upon successful scan                          | EventDetailActivity                     |
 
 ---
 
@@ -314,9 +379,11 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Represent a user in the system                                          | UserController, Event                   |
-| Store user information (name, email, phone, profile picture)            | -                                       |
-| Manage user roles (e.g., entrant, organizer)                            | -                                       |
+| Represent a user within the system                                      | UserController                          |
+| Store user information (ID, name, email, phone, profile picture)        | -                                       |
+| Store user roles and facility information                               | Facility                                |
+| Maintain user location data                                             | UserController                          |
+| Manage notification preferences                                         | -                                       |
 
 ---
 
@@ -324,8 +391,11 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Manage user operations such as create, update, delete                   | UserRepository                          |
-| Handle user authentication and profile updates                          | UserRepository                          |
+| Manage user operations (create, read, update, delete)                   | UserRepository                          |
+| Validate user data                                                      | -                                       |
+| Handle profile picture uploads and deletions                            | UserRepository                          |
+| Update user location data                                               | UserRepository                          |
+| Fetch user data for other controllers                                   | -                                       |
 
 ---
 
@@ -334,8 +404,9 @@
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
 | Main activity for users                                                 | EventController, EventAdapter           |
-| Display user's events (waitlisted, selected, enrolled)                  | -                                       |
-| Provide navigation to other user activities                             | UserProfileActivity, QRScanActivity     |
+| Display user's events based on participation status                     | -                                       |
+| Provide navigation to profile, organizer, notifications, and QR scan    | UserProfileActivity, OrganizerActivity, NotificationCenterActivity, QRScanActivity |
+| Start notification listener service                                     | NotificationListenerService             |
 
 ---
 
@@ -343,8 +414,10 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Display user's profile information                                      | UserController, User                    |
-| Allow user to edit their profile                                        | EditUserProfileActivity                 |
+| Display user's profile information                                      | UserController                          |
+| Allow users to edit their profile                                       | EditUserProfileActivity                 |
+| Show profile picture and user details                                   | -                                       |
+| Handle notification preference changes                                  | UserController                          |
 
 ---
 
@@ -353,7 +426,10 @@
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
 | Handle data storage and retrieval for users                             | FirebaseFirestore, FirebaseStorage      |
-| Synchronize local user data with database                               | -                                       |
+| Upload profile pictures to storage                                      | FirebaseStorage                         |
+| Convert user objects to hash maps for database storage                  | -                                       |
+| Synchronize local users list with database                              | -                                       |
+| Update user location data in the database                               | -                                       |
 
 ---
 
@@ -361,7 +437,9 @@
 
 | **Responsibilities**                                                    | **Collaborators**                      |
 | ----------------------------------------------------------------------- | -------------------------------------- |
-| Provide adapter to display participants in waiting lists                | User, EventParticipantsListActivity     |
-| Handle actions like canceling an entrant                                | EventController                         |
+| Bind participant data to RecyclerView items in participant lists        | User                                    |
+| Handle cancel entrant actions for organizers                            | EventController                         |
+| Display participant information (name, email, phone, profile image)     | -                                       |
+| Adjust UI based on current participant list type                        | -                                       |
 
 ---
