@@ -1,7 +1,8 @@
 # Storyboard
 
 ## User Interface
-![usersSB](https://github.com/user-attachments/assets/9059d888-81e0-442b-85c2-50b190a6ea1a)
+
+![usersSB](https://github.com/user-attachments/assets/3b84393f-fea6-45c2-af69-71f457afa4c5)
 
 
 
