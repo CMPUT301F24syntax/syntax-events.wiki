@@ -38,10 +38,10 @@ Part 3:
 - [CRC Cards](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Addressing-Feedback:-CRC-Cards)
 - [UML](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-3:-UML)
 
-Part 3:
+Part 4:
 
 - [Storyboard](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-4-:-Storyboard)
 - [UI Mockup](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-4:-UI-Mockup)
 - [CRC Cards](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-4:-%23-CRC-(Class%E2%80%90Responsibility%E2%80%90Collaborator)-Diagram)
-- [UML](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-3:-UML)
+- [UML](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-4:-UML)
 
