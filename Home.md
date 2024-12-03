@@ -40,7 +40,7 @@ Part 3:
 
 Part 3:
 
-- [Storyboard](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-3:-Storyboard)
+- [Storyboard](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-4-:-Storyboard)
 - [UI Mockup](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-3:-UI-Mockup)
 - [CRC Cards](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Addressing-Feedback:-CRC-Cards)
 - [UML](https://github.com/CMPUT301F24syntax/syntax-events/wiki/Part-3:-UML)
